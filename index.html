@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>血壓管理 App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>血壓管理</h1>
+
+    <form id="bpForm">
+      <div class="row">
+        <label>
+          <span class="label-text"><span class="icon">⬆️</span>收縮壓 (mmHg)</span>
+          <input type="number" id="systolic" required min="0" />
+        </label>
+        <label>
+          <span class="label-text"><span class="icon">⬇️</span>舒張壓 (mmHg)</span>
+          <input type="number" id="diastolic" required min="0" />
+        </label>
+        <label>
+          <span class="label-text"><span class="icon">❤️</span>脈搏 (bpm)</span>
+          <input type="number" id="pulse" required min="0" />
+        </label>
+      </div>
+
+      <label>
+        <span class="label-text"><span class="icon">💊</span>是否使用藥物治療</span>
+        <select id="medication">
+          <option value="無">無</option>
+          <option value="已服藥">已服藥</option>
+          <option value="未服藥">未服藥</option>
+        </select>
+      </label>
+
+      <label>
+        <span class="label-text"><span class="icon">📝</span>備註</span>
+        <textarea id="notes" rows="3" placeholder="可加入顯著狀態或用藥備註..."></textarea>
+      </label>
+
+      <div class="actions">
+        <button type="submit">記錄血壓</button>
+        <button type="button" id="clearBtn">清除所有紀錄</button>
+      </div>
+    </form>
+
+    <section>
+      <h2>紀錄清單</h2>
+      <ul id="entries" class="entries"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
